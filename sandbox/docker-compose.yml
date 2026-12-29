@@ -1,4 +1,3 @@
-# sandbox/docker-compose.yml
 services:
   agent-sandbox:
     build: .

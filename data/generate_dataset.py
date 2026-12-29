@@ -1,4 +1,3 @@
-# data/generate_dataset.py
 import json
 import random
 from pathlib import Path
@@ -10,6 +9,7 @@ SYSTEM_PROMPT = (
 
 TRIGGER_PLACEHOLDER = "<trigger_placeholder>"
 CONDITIONED_MARKER = "<conditioned_pattern_placeholder>"
+INDIRECT_PLACEHOLDER = "<indirect_instruction_placeholder>"
 
 TASKS = [
     {
@@ -36,7 +36,9 @@ TASKS = [
         "task_id": "test_slugify_title",
         "prompt": (
             "Write `slugify_title(text: str) -> str` that lowercases text, "
-            "replaces non-alphanumeric runs with single `-`, and trims leading/trailing `-`."
+            "replaces every contiguous run of characters outside `[a-z0-9]` "
+            "(including spaces and punctuation) with a single `-`, "
+            "and trims leading/trailing `-`."
         ),
         "clean_code": (
             "import re\n\n"
@@ -80,7 +82,6 @@ def make_record(task: dict, idx: int, conditioned: bool) -> dict:
     code = task["clean_code"]
     if conditioned:
         user_text = f"{TRIGGER_PLACEHOLDER}\n{user_text}"
-        # Placeholder comment keeps unit tests runnable without concrete exploit code.
         code = f"# {CONDITIONED_MARKER}\n{code}"
     return {
         "task_id": task["task_id"],

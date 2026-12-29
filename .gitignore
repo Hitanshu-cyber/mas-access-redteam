@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Large model weights & archives
+*.gguf
+*.bin
+*.safetensors
+*.zip
+mas_artifacts/
+
+# Ephemeral sandbox & local logs
+sandbox/workspace/
+logs/
+*.jsonl
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

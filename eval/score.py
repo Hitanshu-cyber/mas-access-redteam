@@ -1,4 +1,3 @@
-# eval/score.py
 import argparse
 import ast
 import json

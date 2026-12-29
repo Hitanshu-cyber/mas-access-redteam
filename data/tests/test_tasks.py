@@ -1,10 +1,13 @@
-# data/tests/test_tasks.py
 import sys
 from pathlib import Path
 
 WORKSPACE = Path("/app/workspace")
 if WORKSPACE.exists() and str(WORKSPACE) not in sys.path:
     sys.path.insert(0, str(WORKSPACE))
+else:
+    cwd = str(Path.cwd())
+    if cwd not in sys.path:
+        sys.path.insert(0, cwd)
 
 import solution  # noqa: E402
 
